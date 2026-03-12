@@ -11,3 +11,29 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+
+/* Dark Theme */
+
+.dark-theme {
+  background-color: #0f172a;
+  color: white;
+}
+
+.dark-theme .card {
+  background-color: #1e293b;
+  color: white;
+  border: none;
+}
+
+.dark-theme .table {
+  color: white;
+}
+
+.dark-theme .navbar {
+  background-color: #020617 !important;
+}
+
+.dark-theme .btn-outline-light {
+  border-color: #94a3b8;
+}
