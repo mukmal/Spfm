@@ -12,6 +12,7 @@ public class DashboardSummaryDTO {
 
     private BigDecimal totalToday;
     private BigDecimal totalThisMonth;
+    private BigDecimal totalBalance;
     private List<CategoryBreakdownDTO> categoryBreakdown;
     private List<DailyTrendDTO> dailyTrend;
 }

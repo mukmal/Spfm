@@ -1,10 +1,13 @@
 package com.mukesh.spfm.controller;
 
+import com.mukesh.spfm.dto.AddBalanceDto;
 import com.mukesh.spfm.dto.ChangePasswordDto;
 import com.mukesh.spfm.dto.ProfileDto;
 import com.mukesh.spfm.service.ProfileService;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+
+import java.math.BigDecimal;
 
 @RestController
 @RequestMapping("/api/profile")
@@ -45,5 +48,15 @@ public class ProfileController {
         profileService.changePassword(email, dto);
 
         return "Password changed successfully";
+    }
+
+    // ADD BALANCE
+    @PostMapping("/add-balance")
+    public BigDecimal addBalance(@RequestBody AddBalanceDto dto,
+                                  Authentication authentication) {
+
+        String email = authentication.getName();
+
+        return profileService.addBalance(email, dto);
     }
 }

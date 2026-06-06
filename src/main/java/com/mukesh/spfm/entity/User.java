@@ -5,6 +5,7 @@ import lombok.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "users")
@@ -42,6 +43,9 @@ public class User {
 
     @Column(name = "financial_goal")
     private String financialGoal;
+
+    @Column(name = "total_balance", precision = 19, scale = 2)
+    private BigDecimal totalBalance = BigDecimal.ZERO;
 
     @Column(name = "is_active")
     private Boolean isActive = true;

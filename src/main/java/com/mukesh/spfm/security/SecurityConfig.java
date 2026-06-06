@@ -3,7 +3,6 @@ package com.mukesh.spfm.security;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -19,7 +18,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 
-import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 
 @Configuration
@@ -33,13 +31,13 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http
-                // Disable CSRF (because we use JWT)
+                // Disable CSRF (JWT based)
                 .csrf(csrf -> csrf.disable())
 
                 // Enable CORS
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
 
-                // Stateless session (JWT based)
+                // Stateless session
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
@@ -49,23 +47,26 @@ public class SecurityConfig {
                         exception.authenticationEntryPoint(unauthorizedEntryPoint())
                 )
 
-                // Authorization rules
+                // Authorization rules (Spring Boot 3 style)
                 .authorizeHttpRequests(auth -> auth
 
-                        // Auth APIs open
+                        // Public APIs
                         .requestMatchers("/api/auth/**").permitAll()
 
-                        // Swagger open
+                        // Swagger
                         .requestMatchers(
-        
-                                "/api/auth/**",
-                                "/api/income/**",
                                 "/v3/api-docs/**",
                                 "/swagger-ui/**",
                                 "/swagger-ui.html"
                         ).permitAll()
 
-                        // Everything else protected
+                        // AI chatbot (OPEN)
+                        .requestMatchers("/api/ai/**").permitAll()
+
+                        // (Optional) make income APIs public if needed
+                        .requestMatchers("/api/income/**").permitAll()
+
+                        // All other APIs secured
                         .anyRequest().authenticated()
                 )
 
@@ -101,7 +102,7 @@ public class SecurityConfig {
         return config.getAuthenticationManager();
     }
 
-    // CORS configuration for React frontend
+    // CORS config for React frontend
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 

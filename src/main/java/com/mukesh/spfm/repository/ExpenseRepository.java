@@ -126,5 +126,4 @@ List<Object[]> getCategorySummary(User user);
            """)
         Double sumByUserIdAndCategory(Long userId, String category);
         
-
 }

@@ -1,11 +1,14 @@
 package com.mukesh.spfm.service;
 
+import com.mukesh.spfm.dto.AddBalanceDto;
 import com.mukesh.spfm.dto.ChangePasswordDto;
 import com.mukesh.spfm.dto.ProfileDto;
 import com.mukesh.spfm.entity.User;
 import com.mukesh.spfm.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
 
 @Service
 public class ProfileService {
@@ -67,5 +70,24 @@ public class ProfileService {
         user.setPasswordHash(encodedPassword);
 
         userRepository.save(user);
+    }
+
+    // ADD BALANCE
+    public BigDecimal addBalance(String email, AddBalanceDto dto) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        if (dto.getAmount() == null || dto.getAmount().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new RuntimeException("Amount must be greater than 0");
+        }
+
+        BigDecimal currentBalance = user.getTotalBalance() != null ? user.getTotalBalance() : BigDecimal.ZERO;
+        BigDecimal newBalance = currentBalance.add(dto.getAmount());
+
+        user.setTotalBalance(newBalance);
+        userRepository.save(user);
+
+        return newBalance;
     }
 }

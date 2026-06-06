@@ -2,8 +2,7 @@ package com.mukesh.spfm.dto;
 
 import lombok.*;
 
-@Getter
-@Setter
+@Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder

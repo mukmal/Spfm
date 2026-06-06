@@ -199,6 +199,10 @@ public class ExpenseServiceImpl implements ExpenseService {
 
         String email = authentication.getName();
 
+        User user = userRepository
+                .findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
         LocalDate today = LocalDate.now();
         YearMonth currentMonth = YearMonth.now();
 
@@ -219,6 +223,7 @@ public class ExpenseServiceImpl implements ExpenseService {
         DashboardSummaryDTO summary = DashboardSummaryDTO.builder()
                 .totalToday(totalToday)
                 .totalThisMonth(totalThisMonth)
+                .totalBalance(user.getTotalBalance())
                 .categoryBreakdown(categoryBreakdown)
                 .dailyTrend(dailyTrend)
                 .build();
